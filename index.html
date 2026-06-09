@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MTI International — Passport List</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1 id="page-title">MTI International — Passport Keeper</h1>
+    </header>
+
+    <main>
+      <section id="home-view" class="view home-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">MTI International Passport Manager</p>
+          <h2>আপনার ব্যবসার পাসপোর্ট ডাটাবেজ সব সময় সুরক্ষিত রাখুন</h2>
+          <p class="lead">এক জায়গায় পাসপোর্ট ডিটেইল রাখতে পারেন, দ্রুত pdf ডাউনলোড করতে পারেন।</p>
+          <div class="actions">
+            <button id="add-btn" class="btn primary">Add New Passport</button>
+            <button id="view-btn" class="btn">View Full List</button>
+            <button id="download-pdf-home" class="btn outline">Download PDF</button>
+          </div>
+          <div class="status-line">
+            <span id="supabase-status" class="status-chip status-offline">Supabase সংযুক্ত হচ্ছে...</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="form-view" class="view hidden">
+        <div class="nav">
+          <button id="back-from-form" class="btn">Back To Home</button>
+          <button id="view-from-form" class="btn">View Full List</button>
+        </div>
+
+        <form id="passport-form" class="form-card">
+          <h2>Add New Passport</h2>
+
+          <label class="field">
+            <span>SR No.</span>
+            <input id="srno" type="text" readonly />
+          </label>
+
+          <label class="field">
+            <span>Name (Full — as on passport)</span>
+            <input id="name" type="text" required />
+          </label>
+
+          <label class="field">
+            <span>Passport Number</span>
+            <input id="passport-number" type="text" required />
+          </label>
+
+          <label class="field">
+            <span>Date Of Birth</span>
+            <input id="dob" type="date" required />
+          </label>
+
+          <label class="field">
+            <span>Passport Issue Date</span>
+            <input id="issue-date" type="date" required />
+          </label>
+
+          <label class="field">
+            <span>Passport Expiry Date</span>
+            <input id="expiry-date" type="date" required />
+          </label>
+
+          <label class="field">
+            <span>Visa Type</span>
+            <select id="visa-type" required>
+              <option value="">-- select --</option>
+              <option>Tourist Visa</option>
+              <option>Transite Visa</option>
+              <option>Work Parmite Visa</option>
+              <option>Business Visa</option>
+              <option>Medicale Visa</option>
+              <option>Student Visa</option>
+            </select>
+            <small id="visa-pos" class="muted"></small>
+          </label>
+
+          <label class="field">
+            <span>Status</span>
+            <select id="status" required>
+              <option value="">-- select status --</option>
+              <option>Application</option>
+              <option>Rejected</option>
+              <option>Waiting</option>
+              <option>Visa Done</option>
+              <option>Medical Fit</option>
+              <option>Flight Done</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Country Name</span>
+            <select id="country-name" required></select>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Save Passport</button>
+            <button type="button" id="cancel-save" class="btn">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="list-view" class="view hidden">
+        <div class="nav">
+          <button id="back-from-list" class="btn">Back To Home</button>
+          <button id="add-from-list" class="btn">Add New Passport</button>
+          <button id="download-pdf-list" class="btn">Download PDF</button>
+        </div>
+
+        <div class="list-header">
+          <h2>Full Passport List</h2>
+          <p class="lead">আপনার সব সংরক্ষিত পাসপোর্ট এন্ট্রি এখানে দেখা যাবে। PDF ডাউনলোড করলে পুরো তালিকা একসাথে নামা যাবে।</p>
+        </div>
+        <div class="table-wrap">
+          <table id="passport-table">
+            <thead>
+              <tr>
+                <th>SR No.</th>
+                <th>Name</th>
+                <th>Passport Number</th>
+                <th>Date Of Birth</th>
+                <th>Issue Date</th>
+                <th>Expiry Date</th>
+                <th>Visa Type</th>
+                <th>Country</th>
+                  <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>MTI International — Passport Keeper</small>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.27.0/dist/umd/supabase.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
